@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | SkillSync</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1e3a8a, #0f172a, #3b82f6);
+      background-size: 400% 400%;
+      animation: gradient 12s ease infinite;
+      overflow-y: auto; /* allows scrolling */
+      padding: 40px 0;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .register-container {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      width: 360px;
+      padding: 40px 30px;
+      text-align: center;
+      color: #e2e8f0;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      color: #60a5fa;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      outline: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, textarea:focus {
+      background: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 8px #3b82f6;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 15px;
+      background: linear-gradient(90deg, #2563eb, #60a5fa);
+      color: white;
+      font-weight: bold;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #60a5fa;
+    }
+
+    p {
+      margin-top: 20px;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    a {
+      color: #60a5fa;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .logo {
+      font-size: 2.5rem;
+      color: #facc15;
+      margin-bottom: 10px;
+    }
+
+    /* Responsive for small devices */
+    @media (max-height: 700px) {
+      body {
+        align-items: flex-start;
+      }
+      .register-container {
+        margin-top: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <div class="logo">🚀</div>
+    <h2>Create Your SkillSync Account</h2>
+    <form action="register.php" method="POST">
+      <input type="text" name="username" placeholder="Enter your Name" required />
+      <input type="email" name="email" placeholder="Enter your Email" required />
+      <input type="password" name="password" placeholder="Create Password" required />
+      <input type="text" name="college" placeholder="College Name" required />
+      <input type="text" name="course" placeholder="Course/Branch" required />
+      <input type="number" name="grad_year" placeholder="Year of Graduation (e.g., 2026)" required min="2020" max="2100" />
+      <input type="text" name="skills" placeholder="Technical Skills (comma-separated)" />
+      <input type="url" name="github" placeholder="Github Profile URL" />
+      <textarea name="bio" placeholder="Short Bio..." style="height:56px;"></textarea>
+      <button type="submit">Register</button>
+      <p>Already have an account? <a href="login.html">Login</a></p>
+    </form>
+  </div>
+</body>
+</html>
